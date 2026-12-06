@@ -19,7 +19,7 @@ export default function DiscountCode(props) {
     };
 
     return (
-        <div className="p-6 w-1/2">
+        <div className="p-3 w-1/2">
             <p>Discount Code:</p>
             <input value={state} onChange={onChangeDiscountCode} className="border border-gray-400"/>
         </div>

@@ -6,8 +6,12 @@
   --color-red-100: #F46A3A;
   --color-orange-500: #F49009;
   --color-yellow-400: #DEDC05;
-  --text-2xl: 3.5rem;
+}
+
+:root {
+  --text-4xl: 5rem;
   --text-3xl: 4.5rem;
+  --text-2xl: 3.5rem;
   --text-xl: 3rem;
   --text-lg: 2.25rem;
   --text-md: 1.9rem;
@@ -15,20 +19,25 @@
   --text-xs: 1rem;
 }
 
+/* Standarization */
+/* Tailwind small/default */
 @layer base {
   h1 {
-    font-size: var(--text-2xl);
-  }
-  h2 {
-    font-size: var(--text-xl);
-  }
-  h3 {
     font-size: var(--text-lg);
   }
-  h4 {
+  h2 {
     font-size: var(--text-md);
   }
-  p {
+  h3 {
+    font-size: var(--text-sm);
+  }
+  h4 {
+    font-size: var(--text-xs);
+  }
+  h5 {
+    font-size: var(--text-xs);
+  }
+  p, input, select, option, span {
     font-size: var(--text-xs);
   }
   a {
@@ -37,13 +46,114 @@
   }
 }
 
+/* Tailwind medium */
+@media (width >= 48rem) {
+  h1 {
+    font-size: var(--text-xl);
+  }
+  h2 {
+    font-size: var(--text-lg);
+  }
+  h3 {
+    font-size: var(--text-sm);
+  }
+  h4 {
+    font-size: var(--text-sm);
+  }
+  h5 {
+    font-size: var(--text-sm);
+  }
+  p, input, select, option, span {
+    font-size: var(--text-xs);
+  }
+}
+
+/* Tailwind large */
+@media (width >= 64rem) {
+  h1 {
+    font-size: var(--text-2xl);
+  }
+  h2 {
+    font-size: var(--text-xl);
+  }
+  h3 {
+    font-size: var(--text-md);
+  }
+  h4 {
+    font-size: var(--text-md);
+  }
+  h5 {
+    font-size: var(--text-md);
+  }
+  p, input, select, option, span {
+    font-size: min(var(--text-sm), 18px);
+  }
+}
+
+/* Tailwind XL */
+@media (width >= 80rem) {
+  h1 {
+    font-size: var(--text-3xl);
+  }
+  h2 {
+    font-size: var(--text-2xl);
+  }
+  h3 {
+    font-size: var(--text-lg);
+  }
+  h4 {
+    font-size: var(--text-md);
+  }
+  h5 {
+    font-size: var(--text-md);
+  }
+  p, input, select, option, span {
+    font-size: min(var(--text-sm), 18px);
+  }
+}
+
+/* Tailwind 2XL */
+@media (width >= 96rem) {
+  h1 {
+    font-size: var(--text-4xl);
+  }
+  h2 {
+    font-size: var(--text-2xl);
+  }
+  h3 {
+    font-size: var(--text-xl);
+  }
+  h4 {
+    font-size: var(--text-lg);
+  }
+  h5 {
+    font-size: var(--text-md);
+  }
+  p, input, select, option, span {
+    font-size: min(var(--text-sm), 18px);
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 input {
-  min-width: unset;
-  max-width: unset;
-  width: 100%;
-  margin-bottom: 2px;
+  padding: 0 5px;
+}
+
+/* Effects */
+.ease-in-out {
+  -webkit-transition:  -webkit-transform .2s ease-out;
+  -moz-transition: -moz-transform .2s ease-out;
+  -o-transition: -o-transform .2s ease-out;
+  -ms-transition: -ms-transform .2s ease-out; 
+  transition: transform .2s ease-out; 
+}
+
+.ease-in-out:hover {
+  -webkit-transform:scale(1.25);
+  -moz-transform:scale(1.25);
+  -o-transform:scale(1.25);
+  transform:scale(1.25); 
 }

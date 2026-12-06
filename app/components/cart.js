@@ -9,14 +9,14 @@ const DEFAULT_CART = {
         id: "e50",
         name: "Element Fire Extinguisher E50",
         price: +process.env.NEXT_PUBLIC_E50_PRICE ?? 0.00,
-        photoLocation: "img/E50_logo.png",
+        photoLocation: "/img/E50_logo.png",
         amount: 1
     },
     e100: {
         id: "e100",
         name: "Element Fire Extinguisher E100",
         price: +process.env.NEXT_PUBLIC_E100_PRICE ?? 0.00,
-        photoLocation: "img/E100_logo.png",
+        photoLocation: "/img/E100_logo.png",
         amount: 0
     }
 };
@@ -128,13 +128,13 @@ export default function Cart(props) {
     }
 
     return (
-        <div className="bg-white p-3">
+        <div className="">
             {Object.keys(state.cart || {}).length
                 ? ( <>
                 {/*  CART ITEMS */}
                 {Object.keys(state.cart || {}).map(key => (
-                    <div className="flex p-3" key={key}>                                
-                        <div className="w-1/2">
+                    <div className="flex justify-between" key={key}>                                
+                        <div className='md:pr-20'>
                             <CartItem
                                 cartKey={key}
                                 cartItem={state.cart[key]}
@@ -142,8 +142,8 @@ export default function Cart(props) {
                                 overwriteAmount={overwriteAmount}
                             />
                         </div>
-                        <div className="flex w-1/2 items-end justify-end">
-                            ${Math.abs((state.cart[key].amount) * state.cart[key].price).toFixed(2)}
+                        <div className="flex items-start justify-start my-3 lg:m-3">
+                            <p>${Math.abs((state.cart[key].amount) * state.cart[key].price).toFixed(2)}</p>
                         </div>
                     </div>
                     ))}
@@ -152,18 +152,26 @@ export default function Cart(props) {
                     <DiscountCode changeDiscount={(e) => changeDiscount(e)}/>
 
                     {/* TOTALS */}
-                    <div className='flex flex-col items-end p-3'>
-                        <div><strong className="mr-3">Subtotal:</strong>${(state.subtotal || 0).toFixed(2)}</div>
-                        <div className={state?.discountDollarAmount > 0.00 ? 'block' : 'hidden'}>
-                            <div className='text-red-500'><strong className="mr-3">Discount:</strong> - ${(state?.discountDollarAmount ?? 0.00).toFixed(2)}</div>
+                    <div className='flex flex-col items-end p-3 lg:p-5'>
+                        <div>
+                            <span className="mr-3"><b>Subtotal:</b></span><span>${(state.subtotal || 0).toFixed(2)}</span>
                         </div>
-                        <div><strong className="mr-7">Shipping:</strong>${(state.shipping ?? 0).toFixed(2)}</div>
-                        <div><strong className="mr-3">Total:</strong> ${(state.total || 0).toFixed(2)}</div>
+                        <div className={state?.discountDollarAmount > 0.00 ? 'block' : 'hidden'}>
+                            <div className='text-red-500'>
+                                <span className="mr-3"><b>Discount:</b></span><span> - ${(state?.discountDollarAmount ?? 0.00).toFixed(2)}</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span className="mr-7"><b>Shipping: </b></span><span>{(state.shipping ?? 0) === 0 ? 'FREE' : `$${(state.shipping).toFixed(2)}`}</span>
+                        </div>
+                        <div>
+                            <span className="mr-3"><b>Total: </b></span><span>${(state.total || 0).toFixed(2)}</span>
+                        </div>
                     </div>
 
                     {/*  CHECKOUT */}
                     <div className='flex justify-center mt-3'>
-                        <button className="bg-red-500 text-white p-5 w-100" onClick={checkout}>Checkout</button>
+                        <button className="bg-linear-to-b from-red-500 to-red-700 text-white p-5 w-100 rounded-1 shadow-lg mb-5" onClick={checkout}><p>Checkout</p></button>
                     </div>
                 </>) : (<>
                     {/* when the cart is empty */}

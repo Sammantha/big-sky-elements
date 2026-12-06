@@ -37,25 +37,31 @@ export default function Ecommerce() {
     }
 
     return (
-        <div>
-            {/* Display cart on load */}
-            <div className={page > 0 ? "hidden" : ""}>
-                <Cart onCheckout={(cartInfo) => saveCartInfo(cartInfo)}/>
-            </div>
+        <div className="sm:m-auto">
+            <div className="bg-white p-3 md:p-6">
+                {/* Display cart on load */}
+                <div className={page > 0 ? "hidden" : ""}>
+                    <Cart onCheckout={(cartInfo) => saveCartInfo(cartInfo)}/>
+                </div>
 
-            {/* When the Checkout button is clicked, display Shipping Address & Payment */}
-            <div className={page !== 1 ? "hidden" : ""}>
-                <ShippingAndPayment onReview={(shippingInfo) => saveShippingInfo(shippingInfo)}/>
-                <button className="p-3" onClick={reversePage} >{`< back`}</button>
-            </div>
-            {/* When the Review button is clicked, display a review of the order */}
-            <div className={page !== 2 ? "hidden" : ""}>
-                <ReviewOrder onPayment={advancePage} order={order} details={address}/>
-                <button className="p-3" onClick={reversePage} >{`< back`}</button>
-            </div>
-            {/* When the Place Order button is clicked, display a thank you page */}
-            <div className={page < 3 ? "hidden" : ""}>
-                <ThankYou/>
+                {/* When the Checkout button is clicked, display Shipping Address & Payment */}
+                <div className={page !== 1 ? "hidden" : ""}>
+                    <ShippingAndPayment onReview={(shippingInfo) => saveShippingInfo(shippingInfo)}/>
+                    <button className="p-3 hover:scale-200 ease-in-out" onClick={reversePage} aria-label="back">
+                        <img width="20" alt="back" src="/img/left-arrow.png"/>
+                    </button>
+                </div>
+                {/* When the Review button is clicked, display a review of the order */}
+                <div className={page !== 2 ? "hidden" : ""}>
+                    <ReviewOrder onPayment={advancePage} order={order} details={address}/>
+                    <button className="p-3 hover:scale-200 ease-in-out" onClick={reversePage} aria-label="back">
+                        <img width="20" alt="back" src="/img/left-arrow.png"/>
+                    </button>
+                </div>
+                {/* When the Place Order button is clicked, display a thank you page */}
+                <div className={page < 3 ? "hidden" : ""}>
+                    <ThankYou/>
+                </div>
             </div>
         </div>
     );

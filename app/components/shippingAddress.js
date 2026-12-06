@@ -2,6 +2,11 @@
 
 import { useEffect, useState } from "react";
 
+const listOfStates = ['AK', 'AL', 'AR', 'AZ', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA',
+    'HI', 'IA', 'ID', 'IL', 'IN', 'KS', 'KY', 'LA', 'MA', 'MD', 'ME', 'MI', 'MN',
+    'MO', 'MS', 'MT', 'NC', 'ND', 'NE', 'NH', 'NJ', 'NM', 'NV', 'NY', 'OH', 'OK',
+    'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VA', 'VT', 'WA', 'WI', 'WV', 'WY'];
+
 export default function ShippingAddress(props){
     const [name, setName] = useState('');
     const [lineOne, setLineOne] = useState('');
@@ -51,8 +56,13 @@ export default function ShippingAddress(props){
                 <input value={lineOne} onChange={onStreetChange} placeholder="Address Line 1"/>
                 <input value={lineTwo} onChange={onAptChange} placeholder="Address Line 2"/>
                 <input value={city} onChange={onCityChange} placeholder="City"/>
-                <input value={state} onChange={onStateChange} placeholder="State"/>
-                <input value={zip} onChange={onZipChange} type='number' placeholder="Zip"/>
+                <select value={state} onChange={onStateChange}>
+                    <option value='' disabled>State</option>
+                    {listOfStates.map((state) => {
+                        return <option key={state} value={state}>{state}</option>
+                    })}
+                </select>
+                <input value={zip} onChange={onZipChange} type='number' placeholder="Zip" minLength={5} maxLength={5}/>
                 <input value={email} onChange={onEmailChange} placeholder="Email"/>
             </div>
         </div>

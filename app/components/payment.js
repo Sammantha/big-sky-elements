@@ -56,12 +56,10 @@ export default function Payment(props) {
                 { cardType === 'amex' || cardType == 'unknown' ? <img width="32" src="img/svg/amex.svg" /> : <img width="32" src="img/svg/amexGray.svg" /> }
             </div>
             <input className="w-full" type="text" name="number" value={cardInfo.number} onChange={handleInputChange} placeholder="Card Number" />
-            <div className='flex'>
-                <input className="mr-3" type="text" name="expiry" value={cardInfo.expiry} onChange={handleInputChange} placeholder="Expiration Date (MM/YY)"/>
-                <div className="flex">
-                    <input type="text" name="cvc" value={cardInfo.cvc} onChange={handleInputChange} placeholder="Security Code" maxLength={4}/>
-                    <img src="img/svg/cvc.svg" />
-                </div>
+            <input className="w-full" type="text" name="expiry" value={cardInfo.expiry} onChange={handleInputChange} placeholder="Expiration Date (MM/YY)"/>
+            <div className="flex w-full">
+                <input type="text" name="cvc" value={cardInfo.cvc} onChange={handleInputChange} placeholder="Security Code" minLength={3} maxLength={4}/>
+                <img alt="CVC: 3-4 digits from the back of the card" src="img/svg/cvc.svg" />
             </div>
             <input className="w-full" type="text" name="name" value={cardInfo.name} onChange={handleInputChange} placeholder="Cardholder Name"/>
         </div>

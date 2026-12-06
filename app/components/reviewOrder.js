@@ -44,10 +44,11 @@ export default function ReviewOrder(props){
     }, [order]);
 
     return (
-        <div className="bg-white p-3">
-            <div className="flex p-3">
-                <div className="flex flex-col w-1/2">
-                    <div className="mb-5">
+        <div className="p-3">
+            <div className="max-w mb-5">
+                <div className="flex justify-between max-w">
+                    {/* Shipping & Payment */}
+                    <div className="">
                         {/* Shipping Address */}
                         <strong>Shipping Address:</strong>
                         <div>{details?.address?.name}</div>
@@ -67,34 +68,32 @@ export default function ReviewOrder(props){
                         </div>
                     </div>
                 </div>
-                <div className="w-1/2">
-                    <div className="mb-5">
-                        {/* Cart Details */}
-                        {order && Object.keys(order?.cart || {}).map((key) => (
-                            order?.cart[key].amount > 0 
-                            && <CartItem
-                                    key={key}
-                                    cartKey={key}
-                                    cartItem={order?.cart[key]}
-                                />
-                        ))}
-                    </div>
 
-                    {/* TOTALS */}
-                    <div className='flex flex-col items-end'>
-                        <div><strong className="mr-3">Subtotal:</strong>${(state?.subtotal || 0).toFixed(2)}</div>
-                        <div className={state?.discountDollarAmount > 0.00 ? '' : 'hidden'}><div className='text-red-500'><strong className="mr-3">Discount:</strong> - ${state?.discountDollarAmount?.toFixed(2)}</div></div>
-                        <div><strong className="mr-7">Shipping:</strong>${(state?.shipping ?? 0).toFixed(2)}</div>
-                        <div><strong className="mr-3">Total:</strong> ${(state?.total || 0).toFixed(2)}</div>
-                    </div>
+                {/* Cart Details */}
+                <div className="mb-5">
+                    {order && Object.keys(order?.cart || {}).map((key) => (
+                        order?.cart[key].amount > 0 
+                        && <CartItem
+                                key={key}
+                                cartKey={key}
+                                cartItem={order?.cart[key]}
+                            />
+                    ))}
+                </div>
+
+                {/* TOTALS */}
+                <div className='flex flex-col items-end'>
+                    <div><strong className="mr-3">Subtotal:</strong>${(state?.subtotal || 0).toFixed(2)}</div>
+                    <div className={state?.discountDollarAmount > 0.00 ? '' : 'hidden'}><div className='text-red-500'><strong className="mr-3">Discount:</strong> - ${state?.discountDollarAmount?.toFixed(2)}</div></div>
+                    <div><strong className="mr-7">Shipping:</strong>${(state?.shipping ?? 0).toFixed(2)}</div>
+                    <div><strong className="mr-3">Total:</strong> ${(state?.total || 0).toFixed(2)}</div>
                 </div>
             </div>
-
 
             {/*  PAY */}
             <div className='flex justify-center'>
                 {/* This wil be replaced with a Square button */}
-                <button className="bg-red-500 text-white p-5 w-100" onClick={onPayNow}>Pay Now</button>
+                <button className="bg-linear-to-b from-red-500 to-red-700 text-white p-5 w-100 rounded-1 shadow-lg" onClick={onPayNow}>Pay Now</button>
             </div>
         </div>
     );

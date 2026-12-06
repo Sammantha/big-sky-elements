@@ -28,9 +28,9 @@ export default function ShippingAndPayment(props) {
     }
 
     return (
-        <div className="bg-white p-6">
+        <div className="">
             <div className="flex">
-                <div className="w-1/2 mr-3">
+                <div className="w-1/2 p-3 md:p-6">
                     <strong className="mr-3">Shipping Address</strong>
                     <div className="flex mt-3 w-full">
                         {/* SHIPPING ADDRESS */}                     
@@ -38,7 +38,7 @@ export default function ShippingAndPayment(props) {
                     </div>
                 </div>
 
-                <div className="w-1/2">
+                <div className="w-1/2 p-3 md:p-6">
                     <strong className="mr-3">Payment</strong>
                     <div className="flex mt-3 w-full">
                         {/* PAYMENT */}                     
@@ -49,7 +49,7 @@ export default function ShippingAndPayment(props) {
 
             {/*  REVIEW ORDER */}
             <div className='flex justify-center mt-3'>
-                <button className="bg-red-500 text-white p-5 w-100 disabled:bg-gray-400" disabled={!(shippingReady && paymentReady)} onClick={onReviewOrder}>Review Order</button>
+                <button className="bg-linear-to-b from-red-500 to-red-700 text-white p-5 w-100 shadow-lg disabled:bg-gray-400 disabled:from-gray-400 disabled:to-gray-400 disabled:shadow-none" disabled={!(shippingReady && paymentReady)} onClick={onReviewOrder}>Review Order</button>
             </div>
         </div>
     );
