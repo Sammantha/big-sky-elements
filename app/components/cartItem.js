@@ -44,11 +44,11 @@ const CartItem = props => {
             {/* Increase/Decrease Buttons & Count display */}
             <div id="quantityControl" className="flex bg-gray-200 rounded-xl mr-3">
               {/* If props.addToCart is not provided, do not display - button */}
-              { displayModifierButtons && <button className="m-1.5 ml-3 mr-3" onClick={onAmountDecrease}><p>-</p></button> }
+              { displayModifierButtons && <button className="m-1.5 ml-3 mr-3" onClick={onAmountDecrease} aria-label="decrease quantity"><p>-</p></button> }
               {/* If props.overwriteAmount is not provided, disable the input */}
-              <input className="w-10 text-center" disabled={disableCountInput} value={amount} onChange={onAmountChange} type="number"/>
+              <input className="w-10 text-center" disabled={disableCountInput} value={amount} onChange={onAmountChange} type="number" aria-label="quantity"/>
               {/* If props.addToCart is not provided, do not display + button */}
-              { displayModifierButtons && <button className="m-1.5 ml-3 mr-3" onClick={onAmountIncrease}><p>+</p></button> }
+              { displayModifierButtons && <button className="m-1.5 ml-3 mr-3" onClick={onAmountIncrease} aria-label="increase quantity"><p>+</p></button> }
             </div>
             {/* <span>${price}</span> */}
           </div>

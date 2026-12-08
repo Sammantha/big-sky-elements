@@ -29,8 +29,8 @@ export default function ShippingAndPayment(props) {
 
     return (
         <div className="">
-            <div className="flex">
-                <div className="w-1/2 p-3 md:p-6">
+            <div className="flex flex-col sm:flex-row">
+                <div className="w-full sm:w-1/2 p-3 md:p-6">
                     <strong className="mr-3">Shipping Address</strong>
                     <div className="flex mt-3 w-full">
                         {/* SHIPPING ADDRESS */}                     
@@ -38,7 +38,7 @@ export default function ShippingAndPayment(props) {
                     </div>
                 </div>
 
-                <div className="w-1/2 p-3 md:p-6">
+                <div className="w-full sm:w-1/2 p-3 md:p-6">
                     <strong className="mr-3">Payment</strong>
                     <div className="flex mt-3 w-full">
                         {/* PAYMENT */}                     

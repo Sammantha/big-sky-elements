@@ -11,7 +11,6 @@ export default function RootLayout({ children }) {
       <body>
         <Head>
           <title>Big Sky Elements</title>
-          <link rel="icon" href="/favicon.ico" />
           {/* Tailwind CSS responsive setup */}
           <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         </Head>

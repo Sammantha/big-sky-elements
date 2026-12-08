@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from 'next/image';
 import Cart from "./cart";
 import ReviewOrder from "./reviewOrder";
 import ShippingAndPayment from './shippingAndPayment';
@@ -48,14 +49,14 @@ export default function Ecommerce() {
                 <div className={page !== 1 ? "hidden" : ""}>
                     <ShippingAndPayment onReview={(shippingInfo) => saveShippingInfo(shippingInfo)}/>
                     <button className="p-3 hover:scale-200 ease-in-out" onClick={reversePage} aria-label="back">
-                        <img width="20" alt="back" src="/img/left-arrow.png"/>
+                        <Image width={512} height={512} className="w-5" alt="back" src="/img/left-arrow.png"/>
                     </button>
                 </div>
                 {/* When the Review button is clicked, display a review of the order */}
                 <div className={page !== 2 ? "hidden" : ""}>
                     <ReviewOrder onPayment={advancePage} order={order} details={address}/>
                     <button className="p-3 hover:scale-200 ease-in-out" onClick={reversePage} aria-label="back">
-                        <img width="20" alt="back" src="/img/left-arrow.png"/>
+                        <Image width={512} height={512} className="w-5" alt="back" src="/img/left-arrow.png"/>
                     </button>
                 </div>
                 {/* When the Place Order button is clicked, display a thank you page */}

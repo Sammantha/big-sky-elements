@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from 'next/image';
 import CartItem from "./cartItem";
 
 export default function ReviewOrder(props){
@@ -61,16 +62,17 @@ export default function ReviewOrder(props){
                         {/* Payment method */}
                         <strong>Payment:</strong>
                         <div className="flex items-center">
-                            { details?.payment?.type === 'visa' && <img width="32" src="img/svg/visa.svg" /> }
-                            { details?.payment?.type === 'mastercard' && <img width="32" src="img/svg/masterCard.svg" /> }
-                            { details?.payment?.type === 'amex' && <img width="32" src="img/svg/amex.svg" /> }
+                            { details?.payment?.type === 'visa' && <Image width={512} height={512} className="w-8" src="/img/svg/visa.svg" /> }
+                            { details?.payment?.type === 'mastercard' && <Image width={512} height={512} className="w-8" src="/img/svg/masterCard.svg" /> }
+                            { details?.payment?.type === 'amex' && <Image width={512} height={512} className="w-8" src="/img/svg/amex.svg" /> }
+                            { details?.payment?.type === 'unknown' && <Image width={512} height={512} className="w-8 pr-1" src="/img/credit-card.png" /> }
                             { - details?.payment?.number.substring(details?.payment?.number.length - 4, details?.payment?.number.length) }
                         </div>
                     </div>
                 </div>
 
                 {/* Cart Details */}
-                <div className="mb-5">
+                <div className="mt-7 mr-12 mb-5">
                     {order && Object.keys(order?.cart || {}).map((key) => (
                         order?.cart[key].amount > 0 
                         && <CartItem

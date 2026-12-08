@@ -5,6 +5,7 @@ export default async function VideoComponent() {
       height="400" 
       src={"https://player.vimeo.com/video/992140904?fl=pl&fe=sh"} 
       allowFullScreen 
+      title="Element Fire Extinguishers in Action"
       aria-label="
         A video that opens with the Element Fire Extinguisher product, and underneath text that reads 'Fights all major fire classes: A, B, C, & K. Non-toxic, non corrosive, no residue, no recharging, no maintenance.'.
         Next we see an older man putting out an engine fire in a small car with the Element Frie Extinguisher. 

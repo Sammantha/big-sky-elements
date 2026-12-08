@@ -15,17 +15,7 @@ export default function Home() {
       {/* BANNER: Advertise Sales */}
       <Banner/>
 
-      {/* Section 1 - Above the FOLD
-      Big Photo in the background with little detail (maybe fire?)
-      Overlayed by a color that's a little opaque (red?)
-      Left 60%: 
-        Catch line
-        Purchase button
-        Watch video button
-      Right 40%: 
-        Photo of product
-        With opaque circle behind contrasting with background (white?) 
-      */}
+      {/* Section 1 */}
       <div className="max-w bg-[url(/img/fire.jpg)] bg-fixed bg-bottom bg-cover bg-no-repeat">
         <div className="bg-red-500/70 flex max-w gap-x-4 p-4 lg:p-6 flex-col sm:flex-row">
           {/* left 60% */}
@@ -36,7 +26,7 @@ export default function Home() {
               <div className="flex items-center justify-center sm:justify-start">
                   <Link href="#cart"><button className="text-white px-4 py-2 my-4 h-12 rounded-full bg-orange-500"><span>Buy Now</span></button></Link>
                   <Link className="mx-5 no-underline inline-flex items-center" href="#video">
-                    <img className="w-10 mx-2" src="img/play_icon.png" alt="play icon" />
+                    <Image width={512} height={512} className="w-10 mx-2" src="/img/play_icon.png" alt="play icon" />
                     <span>Watch It In Action</span>
                   </Link>
               </div>
@@ -50,22 +40,18 @@ export default function Home() {
         </div>
     </div>
 
-    {/* Section 2
-      Solid color background - light
-      Product centered
-      4 highlights of product in 4 quadrants surrounding product
-    */}
+    {/* Section 2 */}
     <div className="bg-white flex flex-col relative py-3 justify-center">
       <h2 className='text-black text-center px-1'>Fights All Major Fire Classes</h2>
       <div className="hidden lg:block">
         <div className='flex flex-row relative px-10 mb-0 z-1 max-w justify-between'>
-          <InfoBubbleCard><Image width={520} height={690} loading="eager" className="lg:w-50 w-30" src="/img/classA.png" alt="Class A Fires: Solid combustables"/></InfoBubbleCard>
-          <InfoBubbleCard><Image width={520} height={690} loading="eager" className="lg:w-50 w-30" src="/img/classB.png" alt="Class B Fires: Flammable liquids and gases"/></InfoBubbleCard>
+          <InfoBubbleCard><Image width={520} height={690} loading="eager" className="lg:w-40 w-30" src="/img/classA.png" alt="Class A Fires: Solid combustables"/></InfoBubbleCard>
+          <InfoBubbleCard><Image width={520} height={690} loading="eager" className="lg:w-40 w-30" src="/img/classB.png" alt="Class B Fires: Flammable liquids and gases"/></InfoBubbleCard>
         </div>
         <Image width={2000} height={600} loading="eager" className="w-full max-w-325 -my-5 z-0 justify-self-end" src="/img/product_firemans_hand.png" alt="An Element fire extinguisher held by a hand in a fireman's glove" />
         <div className='flex flex-row relative px-10 z-1 max-w justify-between'>
-          <InfoBubbleCard><Image width={520} height={690} className="lg:w-50 w-30" src="/img/classC.png" alt="Class C Fires: Electrical up to 100,000 Volts"/></InfoBubbleCard>
-          <InfoBubbleCard><Image width={520} height={690} className="lg:w-50 w-30" src="/img/classK.png" alt="Class K Fires: Cooking oil and grease"/></InfoBubbleCard>
+          <InfoBubbleCard><Image width={520} height={690} className="lg:w-40 w-30" src="/img/classC.png" alt="Class C Fires: Electrical up to 100,000 Volts"/></InfoBubbleCard>
+          <InfoBubbleCard><Image width={520} height={690} className="lg:w-40 w-30" src="/img/classK.png" alt="Class K Fires: Cooking oil and grease"/></InfoBubbleCard>
         </div>
       </div>
       <div className="lg:hidden">
@@ -73,21 +59,19 @@ export default function Home() {
           <Image width={2000} height={600} loading="eager" className="max-w" src="/img/product_firemans_hand.png" alt="An Element fire extinguisher held by a hand in a fireman's glove" />
           <div className='flex flex-col sm:flex-row justify-evenly'>
             <div className='flex flex-1 flex-row justify-evenly pb-5 sm:pb-0'>
-              <InfoBubbleCard><Image width={520} height={690} loading="eager" className="lg:w-50 w-30" src="/img/classA.png" alt="Class A Fires: Solid combustables"/></InfoBubbleCard>
-              <InfoBubbleCard><Image width={520} height={690} loading="eager" className="lg:w-50 w-30" src="/img/classB.png" alt="Class B Fires: Flammable liquids and gases"/></InfoBubbleCard>
+              <InfoBubbleCard><Image width={520} height={690} loading="eager" className="w-30" src="/img/classA.png" alt="Class A Fires: Solid combustables"/></InfoBubbleCard>
+              <InfoBubbleCard><Image width={520} height={690} loading="eager" className="w-30" src="/img/classB.png" alt="Class B Fires: Flammable liquids and gases"/></InfoBubbleCard>
             </div>
             <div className='flex flex-1 flex-row justify-evenly'>
-              <InfoBubbleCard><Image width={520} height={690} className="lg:w-50 w-30" src="/img/classC.png" alt="Class C Fires: Electrical up to 100,000 Volts"/></InfoBubbleCard>
-              <InfoBubbleCard><Image width={520} height={690} className="lg:w-50 w-30" src="/img/classK.png" alt="Class K Fires: Cooking oil and grease"/></InfoBubbleCard>
+              <InfoBubbleCard><Image width={520} height={690} className="w-30" src="/img/classC.png" alt="Class C Fires: Electrical up to 100,000 Volts"/></InfoBubbleCard>
+              <InfoBubbleCard><Image width={520} height={690} className="w-30" src="/img/classK.png" alt="Class K Fires: Cooking oil and grease"/></InfoBubbleCard>
             </div>
           </div>
       </div>
       </div>
     </div>
 
-    {/* Section 3
-      Video - which the link from the FOLD brings you to
-    */}
+    {/* Section 3 */}
     <div id="video" className="bg-orange-400 sm:py-10 justify-center">
       <Suspense fallback={<p>Loading video...</p>}>
         <VideoComponent className="max-w max-h"/>
@@ -98,18 +82,19 @@ export default function Home() {
       Products
     */}
     <div className="bg-white-100 p-5 lg:px-30 mb-5">
+      <h2 className="h-0 text-white">Products</h2>
       <ProductCarousel>
         <article>
           <Card backgroundColor="bg-white">
-            <img className="pb-5" width="135" src="img/E50_logo.png" />
-            <img className="min-w-50" width="300" src="img/E50_product_image.png" alt="E50 product measurements: 30cm tall & 3.2cm diameter"/>
+            <Image width={294} height={151} className="pb-5 w-34" src="/img/E50_logo.png" alt="The E50"/>
+            <Image width={709} height={863} className="min-w-50 w-75" src="/img/E50_product_image.png" alt="E50 product measurements: 30cm tall & 3.2cm diameter"/>
             <p className="pt-5">50 second discharge</p>
           </Card>
         </article>
         <article>
           <Card backgroundColor="bg-white">
-            <img className="pb-5" width="150" src="img/E100_logo.png" />
-            <img className="min-w-50" width="300" src="img/E100_product_image.png" alt="E100 product measurements: 33cm tall, 3.2cm body diameter, & 4cm handle diameter"/>
+            <Image width={365} height={168} className="pb-5 w-38" src="/img/E100_logo.png" alt="The E100"/>
+            <Image width={682} height={834} className="min-w-50 w-75" src="/img/E100_product_image.png" alt="E100 product measurements: 33cm tall, 3.2cm body diameter, & 4cm handle diameter"/>
             <p className="pt-5">100 second discharge</p>
           </Card>
         </article>
@@ -122,7 +107,7 @@ export default function Home() {
     <div className='border-t-2 border-white'>
       <div className="bg-linear-to-b from-red-500 to-red-700">
         <div className="max-w bg-[url(/img/smoke.png)] bg-cover px-3 sm:px-5 md:px-10  py-10 flex flex-col">
-          <h1 id="cart" className='text-white text-center text-shadow-lg'>Place an Order</h1>
+          <h2 id="cart" className='text-white text-center text-shadow-lg'>Place an Order</h2>
           <Ecommerce/>
         </div>
       </div>
@@ -132,7 +117,7 @@ export default function Home() {
       FAQ
     */}
       <div className="bg-white p-3 sm:p-5 md:p-10 m-3 sm:m-5 md:m-10 flex flex-col">
-        <h1 className='text-black text-center'>FAQ</h1>
+        <h2 className='text-black text-center'>FAQ</h2>
         
         <details className="border-b border-gray-400 py-5">
           <summary className="faq-question">
