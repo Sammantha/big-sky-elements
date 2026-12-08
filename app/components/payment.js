@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 const CARD_TYPES = {
     visa: /^4/,
@@ -51,17 +52,17 @@ export default function Payment(props) {
     return (
         <div className={`w-full card-type-${cardType}`}>
             <div className='flex w-full items-end'>
-                { cardType === 'visa' || cardType == 'unknown' ? <img width="32" src="img/svg/visa.svg" /> : <img width="32" src="img/svg/visaGray.svg" /> }
-                { cardType === 'mastercard' || cardType == 'unknown' ? <img width="32" src="img/svg/masterCard.svg" /> : <img width="32" src="img/svg/masterCardGray.svg" /> }
-                { cardType === 'amex' || cardType == 'unknown' ? <img width="32" src="img/svg/amex.svg" /> : <img width="32" src="img/svg/amexGray.svg" /> }
+                { cardType === 'visa' || cardType == 'unknown' ? <Image width={32} height={32} className="w-8" src="/img/svg/visa.svg" alt="visa accepted" /> : <Image width={32} height={32} className="w-8" src="/img/svg/visaGray.svg" alt=""/> }
+                { cardType === 'mastercard' || cardType == 'unknown' ? <Image width={32} height={32} className="w-8" src="/img/svg/masterCard.svg" alt="masterCard accepted" /> : <Image width={32} height={32} className="w-8" src="/img/svg/masterCardGray.svg" alt=""/> }
+                { cardType === 'amex' || cardType == 'unknown' ? <Image width={32} height={32} className="w-8" src="/img/svg/amex.svg" alt="american express accepted" /> : <Image width={32} height={32} className="w-8" src="/img/svg/amexGray.svg" alt=""/> }
             </div>
-            <input className="w-full" type="text" name="number" value={cardInfo.number} onChange={handleInputChange} placeholder="Card Number" />
-            <input className="w-full" type="text" name="expiry" value={cardInfo.expiry} onChange={handleInputChange} placeholder="Expiration Date (MM/YY)"/>
+            <input name="number" className="w-full" type="text" value={cardInfo.number} onChange={handleInputChange} placeholder="Card Number" />
+            <input name="expiry" className="w-full" type="text" value={cardInfo.expiry} onChange={handleInputChange} placeholder="Expiration Date (MM/YY)"/>
             <div className="flex w-full">
-                <input type="text" name="cvc" value={cardInfo.cvc} onChange={handleInputChange} placeholder="Security Code" minLength={3} maxLength={4}/>
-                <img alt="CVC: 3-4 digits from the back of the card" src="img/svg/cvc.svg" />
+                <input name="cvc" type="text" value={cardInfo.cvc} onChange={handleInputChange} placeholder="Security Code" minLength={3} maxLength={4}/>
+                <Image width={32} height={32} className="w-8" alt="CVC: 3 to 4 digits from the back of the card" src="/img/svg/cvc.svg" />
             </div>
-            <input className="w-full" type="text" name="name" value={cardInfo.name} onChange={handleInputChange} placeholder="Cardholder Name"/>
+            <input name="name" className="w-full" type="text" value={cardInfo.name} onChange={handleInputChange} placeholder="Cardholder Name"/>
         </div>
     )
 }

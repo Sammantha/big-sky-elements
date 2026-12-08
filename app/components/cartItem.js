@@ -46,7 +46,7 @@ const CartItem = props => {
               {/* If props.addToCart is not provided, do not display - button */}
               { displayModifierButtons && <button className="m-1.5 ml-3 mr-3" onClick={onAmountDecrease} aria-label="decrease quantity"><p>-</p></button> }
               {/* If props.overwriteAmount is not provided, disable the input */}
-              <input className="w-10 text-center" disabled={disableCountInput} value={amount} onChange={onAmountChange} type="number" aria-label="quantity"/>
+              <input name="quantity" className="w-10 text-center" disabled={disableCountInput} value={amount} onChange={onAmountChange} type="number" aria-label="quantity"/>
               {/* If props.addToCart is not provided, do not display + button */}
               { displayModifierButtons && <button className="m-1.5 ml-3 mr-3" onClick={onAmountIncrease} aria-label="increase quantity"><p>+</p></button> }
             </div>

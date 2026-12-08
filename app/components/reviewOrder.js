@@ -62,10 +62,10 @@ export default function ReviewOrder(props){
                         {/* Payment method */}
                         <strong>Payment:</strong>
                         <div className="flex items-center">
-                            { details?.payment?.type === 'visa' && <Image width={512} height={512} className="w-8" src="/img/svg/visa.svg" /> }
-                            { details?.payment?.type === 'mastercard' && <Image width={512} height={512} className="w-8" src="/img/svg/masterCard.svg" /> }
-                            { details?.payment?.type === 'amex' && <Image width={512} height={512} className="w-8" src="/img/svg/amex.svg" /> }
-                            { details?.payment?.type === 'unknown' && <Image width={512} height={512} className="w-8 pr-1" src="/img/credit-card.png" /> }
+                            { details?.payment?.type === 'visa' && <Image width={32} height={32} className="w-8" src="/img/svg/visa.svg" alt="visa card" /> }
+                            { details?.payment?.type === 'mastercard' && <Image width={32} height={32} className="w-8" src="/img/svg/masterCard.svg" alt="mastercard" /> }
+                            { details?.payment?.type === 'amex' && <Image width={32} height={32} className="w-8" src="/img/svg/amex.svg" alt="american express card" />}
+                            { details?.payment?.type === 'unknown' && <Image width={512} height={512} className="w-8 pr-1" src="/img/credit-card.png" alt="credit card" /> }
                             { - details?.payment?.number.substring(details?.payment?.number.length - 4, details?.payment?.number.length) }
                         </div>
                     </div>

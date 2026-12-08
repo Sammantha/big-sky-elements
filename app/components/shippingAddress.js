@@ -52,18 +52,18 @@ export default function ShippingAddress(props){
         <div className="flex w-full">
             {/* SHIPPING ADDRESS */}                     
             <div className="flex flex-col w-full">
-                <input value={name} onChange={onNameChange} placeholder="Name"/>
-                <input value={lineOne} onChange={onStreetChange} placeholder="Address Line 1"/>
-                <input value={lineTwo} onChange={onAptChange} placeholder="Address Line 2"/>
-                <input value={city} onChange={onCityChange} placeholder="City"/>
-                <select value={state} onChange={onStateChange}>
+                <input name="name" value={name} onChange={onNameChange} placeholder="Name" required/>
+                <input name="addressLineOne" value={lineOne} onChange={onStreetChange} placeholder="Address Line 1" required/>
+                <input name="addressLineTwo" value={lineTwo} onChange={onAptChange} placeholder="Address Line 2"/>
+                <input name="city" value={city} onChange={onCityChange} placeholder="City" required/>
+                <select name="state" value={state} onChange={onStateChange} required>
                     <option value='' disabled>State</option>
                     {listOfStates.map((state) => {
                         return <option key={state} value={state}>{state}</option>
                     })}
                 </select>
-                <input value={zip} onChange={onZipChange} type='number' placeholder="Zip" minLength={5} maxLength={5}/>
-                <input value={email} onChange={onEmailChange} placeholder="Email"/>
+                <input name="zipCode" value={zip} onChange={onZipChange} type='number' placeholder="Zip" maxLength={5} required/>
+                <input name="emailAddress" value={email} onChange={onEmailChange} placeholder="Email" required/>
             </div>
         </div>
     );
